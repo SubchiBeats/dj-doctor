@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dj-doctor"
+version = "1.0.0"
+description = "🎧 USB Audio Conflict Diagnostics Tool for Windows — diagnose driver conflicts, optimizer interference, and power settings that break DJ controllers and audio interfaces."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Subchi", email = "subchibeats@gmail.com" }]
+keywords = [
+    "dj", "audio", "usb", "windows", "diagnostics", "serato", "traktor",
+    "pioneer", "troubleshooting", "music-production", "asio", "rekordbox",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Topic :: System :: Hardware",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.1",
+    "rich>=13.0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+gui = ["customtkinter>=5.2"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+]
+build = ["pyinstaller>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/SubchiBeats/dj-doctor"
+Repository = "https://github.com/SubchiBeats/dj-doctor"
+Issues = "https://github.com/SubchiBeats/dj-doctor/issues"
+
+[project.scripts]
+dj-doctor = "dj_doctor.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dj_doctor = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

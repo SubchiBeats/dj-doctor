@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Doctor Report — 2026-06-06 21:00 UTC</title>
+<style>
+  :root {
+    --bg:#0b0c10; --panel:#15161d; --panel2:#1c1e27; --text:#e8e8ef;
+    --muted:#9aa0ad; --accent:#b14cff; --accent2:#4cc9f0; --border:#2a2c38;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:
+      radial-gradient(1200px 600px at 80% -10%, #2a1140 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, #06283d 0%, transparent 55%),
+      var(--bg);
+    color:var(--text); font-family:Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5; padding:0 0 80px;
+  }
+  .wrap { max-width:920px; margin:0 auto; padding:0 20px; }
+  header.hero {
+    text-align:center; padding:48px 20px 28px;
+  }
+  .logo {
+    font-size:40px; font-weight:800; letter-spacing:1px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .tagline { color:var(--muted); margin-top:6px; }
+  .meta { color:var(--muted); font-size:13px; margin-top:10px; }
+  .verdict {
+    text-align:center; font-size:18px; font-weight:700; margin:8px 0 26px;
+    color:#ff4d6d;
+  }
+  .cards { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:30px; }
+  .card {
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    padding:16px 22px; min-width:110px; text-align:center;
+  }
+  .card-num { font-size:30px; font-weight:800; }
+  .card-label { color:var(--muted); font-size:13px; margin-top:2px; }
+  h2.section { font-size:15px; text-transform:uppercase; letter-spacing:2px;
+    color:var(--muted); margin:34px 0 12px; }
+  table.sysinfo { width:100%; border-collapse:collapse; background:var(--panel);
+    border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  table.sysinfo th, table.sysinfo td { text-align:left; padding:9px 14px;
+    border-bottom:1px solid var(--border); font-size:14px; }
+  table.sysinfo th { color:var(--muted); font-weight:600; width:200px; }
+  table.sysinfo tr:last-child th, table.sysinfo tr:last-child td { border-bottom:none; }
+  details.category {
+    background:var(--panel); border:1px solid var(--border); border-radius:14px;
+    margin-bottom:14px; overflow:hidden;
+  }
+  details.category > summary {
+    cursor:pointer; list-style:none; padding:16px 18px; display:flex;
+    align-items:center; gap:12px; font-weight:700; user-select:none;
+  }
+  details.category > summary::-webkit-details-marker { display:none; }
+  details.category > summary:hover { background:var(--panel2); }
+  .cat-icon { font-size:18px; }
+  .cat-label { flex:1; }
+  .cat-chips .chip { font-size:13px; margin-left:8px; font-weight:700; }
+  .findings { padding:4px 18px 16px; }
+  .finding {
+    border-left:3px solid var(--border); padding:12px 14px; margin:10px 0;
+    background:var(--panel2); border-radius:0 10px 10px 0;
+  }
+  .finding.sev-critical { border-left-color:#ff4d6d; }
+  .finding.sev-warning { border-left-color:#ffd23f; }
+  .finding.sev-info { border-left-color:#4cc9f0; }
+  .finding.sev-ok { border-left-color:#52ffb8; }
+  .finding.sev-skipped { border-left-color:#8a8f98; }
+  .finding-head { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+  .badge { font-size:12px; font-weight:700; padding:2px 9px; border-radius:999px;
+    border:1px solid; white-space:nowrap; }
+  .finding-title { font-weight:600; }
+  .detail { color:var(--muted); margin-top:7px; font-size:14px; }
+  .fix { margin-top:9px; }
+  .fix-label { display:inline-block; font-size:11px; font-weight:800; letter-spacing:1px;
+    color:#0b0c10; background:var(--accent2); padding:1px 7px; border-radius:5px;
+    margin-right:8px; vertical-align:middle; }
+  .fix code { font-family:Consolas, Menlo, monospace; font-size:13px;
+    background:#0d0e14; padding:8px 11px; border-radius:8px; display:inline-block;
+    margin-top:6px; color:#d7e0ff; border:1px solid var(--border); white-space:pre-wrap; }
+  .more a { color:var(--accent2); font-size:13px; }
+  .share {
+    margin-top:36px; background:linear-gradient(90deg, #2a114033, #06283d33);
+    border:1px solid var(--border); border-radius:14px; padding:18px 20px; color:var(--muted);
+  }
+  .share b { color:var(--text); }
+  footer { text-align:center; color:var(--muted); font-size:12px; margin-top:40px; }
+  footer a { color:var(--accent2); }
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="logo">🎧 DJ Doctor</div>
+    <div class="tagline">Diagnosing your setup so you can focus on the mix.</div>
+    <div class="meta">Report generated 2026-06-06 21:00 UTC · DJ Doctor v1.0.0 · read-only diagnostic</div>
+  </header>
+
+  <div class="wrap">
+    <div class="verdict">Not gig-ready — fix the critical items below.</div>
+    <div class="cards"><div class="card" style="border-color:#ff4d6d55"><div class="card-num" style="color:#ff4d6d">4</div><div class="card-label">🔴 Critical</div></div><div class="card" style="border-color:#ffd23f55"><div class="card-num" style="color:#ffd23f">5</div><div class="card-label">🟡 Warning</div></div><div class="card" style="border-color:#52ffb855"><div class="card-num" style="color:#52ffb8">3</div><div class="card-label">🟢 OK</div></div><div class="card" style="border-color:#4cc9f055"><div class="card-num" style="color:#4cc9f0">3</div><div class="card-label">🔵 Info</div></div></div>
+
+    <h2 class="section">System</h2>
+    <table class="sysinfo"><tr><th>Operating System</th><td>Microsoft Windows 11 Home</td></tr><tr><th>Build</th><td>22631</td></tr><tr><th>CPU</th><td>AMD Ryzen 7 5800X 8-Core Processor</td></tr><tr><th>Logical cores</th><td>16</td></tr><tr><th>RAM (GB)</th><td>32.0</td></tr><tr><th>Architecture</th><td>AMD64</td></tr><tr><th>Hostname</th><td>DJ-LAPTOP</td></tr><tr><th>Running as admin</th><td>No</td></tr></table>
+
+    <h2 class="section">Diagnostics</h2>
+    <details class="category" ><summary><span class="cat-icon">🎛️</span><span class="cat-label">USB Audio Devices</span><span class="cat-chips"><span class="chip" style="color:#4cc9f0">🔵 1</span> <span class="chip" style="color:#52ffb8">🟢 1</span></span></summary><div class="findings"><div class="finding sev-ok"><div class="finding-head"><span class="badge" style="background:#52ffb81a;color:#52ffb8;border-color:#52ffb855">🟢 OK</span><span class="finding-title">Pioneer DDJ-SB3 [VID_2B73&amp;PID_0031] — connected, status: OK</span></div><div class="detail">Driver version 10.0.22621.1, service &#x27;usbaudio&#x27;.</div></div><div class="finding sev-info"><div class="finding-head"><span class="badge" style="background:#4cc9f01a;color:#4cc9f0;border-color:#4cc9f055">🔵 Info</span><span class="finding-title">Known device: Pioneer DDJ-SB3 (Pioneer DJ) — generic driver</span></div><div class="detail">Class-compliant on Windows 10/11 — no separate driver needed. Common issues: PC optimizers disabling USB audio services, USB selective suspend causing mid-set disconnects.</div></div></div></details><details class="category" open><summary><span class="cat-icon">🧩</span><span class="cat-label">Driver Health</span><span class="cat-chips"><span class="chip" style="color:#ffd23f">🟡 1</span> <span class="chip" style="color:#52ffb8">🟢 1</span></span></summary><div class="findings"><div class="finding sev-ok"><div class="finding-head"><span class="badge" style="background:#52ffb81a;color:#52ffb8;border-color:#52ffb855">🟢 OK</span><span class="finding-title">Pioneer DDJ-SB3 is using the generic USB audio class driver (correct for this device)</span></div><div class="detail">Class-compliant — no manufacturer driver required.</div></div><div class="finding sev-warning"><div class="finding-head"><span class="badge" style="background:#ffd23f1a;color:#ffd23f;border-color:#ffd23f55">🟡 Warning</span><span class="finding-title">ASIO4ALL is installed alongside native ASIO driver(s): Focusrite USB ASIO</span></div><div class="detail">Layering ASIO4ALL on top of a device that has its own ASIO adds latency and can cause exclusive-access conflicts.</div><div class="fix"><span class="fix-label">FIX</span><code>In your DJ/DAW software, select your device&#x27;s NATIVE ASIO driver, not ASIO4ALL.</code></div></div></div></details><details class="category" open><summary><span class="cat-icon">🛠️</span><span class="cat-label">Conflicting Services</span><span class="cat-chips"><span class="chip" style="color:#ff4d6d">🔴 1</span> <span class="chip" style="color:#ffd23f">🟡 1</span></span></summary><div class="findings"><div class="finding sev-critical"><div class="finding-head"><span class="badge" style="background:#ff4d6d1a;color:#ff4d6d;border-color:#ff4d6d55">🔴 Critical</span><span class="finding-title">TunedPC: &#x27;TunedPC Service&#x27; (TunedPCSvc) — Running</span></div><div class="detail">TunedPC aggressively disables Windows services it considers &#x27;unnecessary&#x27;, including USB Audio class support, Windows Audio, and Plug and Play. This stops DJ controllers from being detected at all — the #1 cause of a controller that simply won&#x27;t show up.</div><div class="fix"><span class="fix-label">FIX</span><code>Open TunedPC -&gt; Services and re-enable &#x27;Windows Audio&#x27;, &#x27;Windows Audio Endpoint Builder&#x27;, &#x27;Plug and Play&#x27;, and &#x27;Human Interface Device Service&#x27;. Or uninstall TunedPC, then run &#x27;pnputil /scan-devices&#x27;.</code></div></div><div class="finding sev-warning"><div class="finding-head"><span class="badge" style="background:#ffd23f1a;color:#ffd23f;border-color:#ffd23f55">🟡 Warning</span><span class="finding-title">Nahimic / A-Volute: &#x27;Nahimic service&#x27; (NahimicService) — Running</span></div><div class="detail">Nahimic audio effects hook the audio stack at a low level and are notorious for latency spikes and conflicts with ASIO and pro USB interfaces.</div><div class="fix"><span class="fix-label">FIX</span><code>Disable the Nahimic service (services.msc -&gt; Disabled) or uninstall &#x27;Nahimic&#x27; from Apps &amp; Features.</code></div></div></div></details><details class="category" open><summary><span class="cat-icon">🔋</span><span class="cat-label">Power Configuration</span><span class="cat-chips"><span class="chip" style="color:#ff4d6d">🔴 1</span> <span class="chip" style="color:#ffd23f">🟡 1</span> <span class="chip" style="color:#52ffb8">🟢 1</span></span></summary><div class="findings"><div class="finding sev-warning"><div class="finding-head"><span class="badge" style="background:#ffd23f1a;color:#ffd23f;border-color:#ffd23f55">🟡 Warning</span><span class="finding-title">Active power plan is &#x27;Balanced&#x27;</span></div><div class="detail">Balanced and Power Saver plans throttle the CPU and let it drop into low-power states, which causes audio dropouts and latency spikes mid-set.</div><div class="fix"><span class="fix-label">FIX</span><code>powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c</code></div></div><div class="finding sev-critical"><div class="finding-head"><span class="badge" style="background:#ff4d6d1a;color:#ff4d6d;border-color:#ff4d6d55">🔴 Critical</span><span class="finding-title">USB selective suspend is ENABLED</span></div><div class="detail">USB selective suspend lets Windows power down a USB port to save energy. On a DJ controller that means a disconnect mid-performance.</div><div class="fix"><span class="fix-label">FIX</span><code>powercfg /setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0<br>powercfg /setactive SCHEME_CURRENT</code></div></div><div class="finding sev-ok"><div class="finding-head"><span class="badge" style="background:#52ffb81a;color:#52ffb8;border-color:#52ffb855">🟢 OK</span><span class="finding-title">Minimum processor state is 100%</span></div></div></div></details><details class="category" open><summary><span class="cat-icon">🔌</span><span class="cat-label">USB Power Management</span><span class="cat-chips"><span class="chip" style="color:#ff4d6d">🔴 1</span> <span class="chip" style="color:#4cc9f0">🔵 1</span></span></summary><div class="findings"><div class="finding sev-critical"><div class="finding-head"><span class="badge" style="background:#ff4d6d1a;color:#ff4d6d;border-color:#ff4d6d55">🔴 Critical</span><span class="finding-title">USB hub power management ENABLED: USB Root Hub (USB 3.0)</span></div><div class="detail">&#x27;Allow the computer to turn off this device to save power&#x27; on a USB hub lets Windows cut power to everything downstream — the classic cause of a controller that disconnects partway through a set.</div><div class="fix"><span class="fix-label">FIX</span><code>Device Manager -&gt; USB Root Hub -&gt; Properties -&gt; Power Management -&gt; UNCHECK &#x27;Allow the computer to turn off this device to save power&#x27;.</code></div></div><div class="finding sev-info"><div class="finding-head"><span class="badge" style="background:#4cc9f01a;color:#4cc9f0;border-color:#4cc9f055">🔵 Info</span><span class="finding-title">USB controllers present: 2 xHCI (USB 3.x), 1 eHCI (USB 2.0)</span></div><div class="detail">Some older DJ controllers are happiest on a USB 2.0 (eHCI) port.</div></div></div></details><details class="category" open><summary><span class="cat-icon">⏱️</span><span class="cat-label">DPC Latency Indicators</span><span class="cat-chips"><span class="chip" style="color:#ffd23f">🟡 1</span> <span class="chip" style="color:#4cc9f0">🔵 1</span></span></summary><div class="findings"><div class="finding sev-warning"><div class="finding-head"><span class="badge" style="background:#ffd23f1a;color:#ffd23f;border-color:#ffd23f55">🟡 Warning</span><span class="finding-title">Potential high-latency driver: Killer E2600 Gigabit Ethernet Controller</span></div><div class="detail">Killer networking drivers are a frequent high-DPC-latency culprit, which shows up as audio crackle even when the system looks idle.</div><div class="fix"><span class="fix-label">FIX</span><code>Uninstall the Killer Control Center and use the plain Intel/Realtek driver. Verify with LatencyMon.</code></div><div class="more"><a href="https://www.resplendence.com/latencymon" target="_blank" rel="noopener">https://www.resplendence.com/latencymon</a></div></div><div class="finding sev-info"><div class="finding-head"><span class="badge" style="background:#4cc9f01a;color:#4cc9f0;border-color:#4cc9f055">🔵 Info</span><span class="finding-title">This is a quick heuristic, not a real latency measurement</span></div><div class="detail">For an accurate picture, run LatencyMon for a few minutes.</div><div class="more"><a href="https://www.resplendence.com/latencymon" target="_blank" rel="noopener">https://www.resplendence.com/latencymon</a></div></div></div></details><details class="category" open><summary><span class="cat-icon">🗄️</span><span class="cat-label">Registry Configuration</span><span class="cat-chips"><span class="chip" style="color:#ff4d6d">🔴 1</span> <span class="chip" style="color:#ffd23f">🟡 1</span></span></summary><div class="findings"><div class="finding sev-critical"><div class="finding-head"><span class="badge" style="background:#ff4d6d1a;color:#ff4d6d;border-color:#ff4d6d55">🔴 Critical</span><span class="finding-title">Service &#x27;Windows Audio&#x27; (Audiosrv) is DISABLED</span></div><div class="detail">A core audio service is set to Disabled. With it off, Windows can&#x27;t build audio endpoints — your controller simply won&#x27;t appear. This is the tell-tale fingerprint of an optimizer that &#x27;cleaned up&#x27; essential services.</div><div class="fix"><span class="fix-label">FIX</span><code>sc config Audiosrv start= auto<br>net start Audiosrv</code></div></div><div class="finding sev-warning"><div class="finding-head"><span class="badge" style="background:#ffd23f1a;color:#ffd23f;border-color:#ffd23f55">🟡 Warning</span><span class="finding-title">Windows Fast Startup is enabled</span></div><div class="detail">Fast Startup hibernates the kernel instead of fully shutting down, so USB controllers may not re-enumerate cleanly after a &#x27;shutdown&#x27;.</div><div class="fix"><span class="fix-label">FIX</span><code>Control Panel -&gt; Power Options -&gt; &#x27;Choose what the power buttons do&#x27; -&gt; uncheck &#x27;Turn on fast startup&#x27;.</code></div></div></div></details>
+
+    <div class="share">
+      <b>Sharing this for help?</b> Post this report (or a screenshot of it) when
+      asking on a DJ/producer forum, Reddit, or a manufacturer support thread. It
+      contains no personal data beyond your hostname and hardware summary, and it
+      gives whoever's helping you the full picture at a glance.
+    </div>
+
+    <footer>
+      Generated by <a href="https://github.com/SubchiBeats/dj-doctor" target="_blank" rel="noopener">DJ Doctor</a>
+      — a read-only USB audio diagnostics tool. It never changes your system.
+    </footer>
+  </div>
+</body>
+</html>

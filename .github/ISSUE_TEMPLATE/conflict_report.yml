@@ -1,0 +1,62 @@
+name: "🔴 Report a conflict"
+description: Tell us about software that broke or interfered with your USB audio device.
+title: "[Conflict] <software name>"
+labels: ["conflict-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping grow DJ Doctor's knowledge base! The more real-world
+        conflicts we collect, the more DJs we can save from a pre-gig panic.
+  - type: input
+    id: software
+    attributes:
+      label: Software name
+      placeholder: e.g. TunedPC, Nahimic, Razer Cortex
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of software
+      options:
+        - PC optimizer / tuning
+        - OEM audio enhancement (Nahimic, Sonic Studio, etc.)
+        - Gaming optimizer / booster
+        - Peripheral / RGB software
+        - Antivirus / security
+        - Windows built-in feature
+        - Network driver/service
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: symptoms
+    attributes:
+      label: What went wrong?
+      description: What did it do to your USB audio device?
+      placeholder: e.g. "My Pioneer DDJ-SB3 stopped being detected after I ran it."
+    validations:
+      required: true
+  - type: input
+    id: service
+    attributes:
+      label: Service name(s)
+      description: From services.msc → double-click → "Service name" (not display name).
+      placeholder: e.g. TunedPCSvc
+  - type: input
+    id: process
+    attributes:
+      label: Process name(s)
+      description: From Task Manager → Details tab.
+      placeholder: e.g. tunedpc.exe
+  - type: textarea
+    id: fix
+    attributes:
+      label: How did you fix it?
+      placeholder: The steps or command that got your device working again.
+  - type: input
+    id: device
+    attributes:
+      label: Affected device
+      placeholder: e.g. Pioneer DDJ-SB3

@@ -1,0 +1,38 @@
+name: "🎛️ Add a device"
+description: Add a USB controller/interface (and its quirks) to the knowledge base.
+title: "[Device] <brand model>"
+labels: ["device-report"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Device name
+      placeholder: e.g. Pioneer DDJ-FLX4
+    validations:
+      required: true
+  - type: input
+    id: vidpid
+    attributes:
+      label: VID/PID
+      description: "Device Manager → device → Properties → Details → Hardware Ids. Looks like VID_2B73&PID_003C."
+      placeholder: VID_2B73&PID_003C
+  - type: dropdown
+    id: driver
+    attributes:
+      label: Driver type
+      options:
+        - Class-compliant (no separate driver needed)
+        - Needs the manufacturer's driver/ASIO
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / quirks
+      placeholder: Port requirements, power needs, ASIO tips, anything DJs should know.
+  - type: input
+    id: issues
+    attributes:
+      label: Common issues
+      placeholder: e.g. USB selective suspend, underpowered hubs

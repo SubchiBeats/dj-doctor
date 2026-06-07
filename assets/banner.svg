@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="DJ Doctor — USB Audio Conflict Diagnostics">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0c10"/>
+      <stop offset="1" stop-color="#15101f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b14cff"/>
+      <stop offset="1" stop-color="#4cc9f0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b14cff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#b14cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="220" rx="18" fill="url(#bg)"/>
+  <circle cx="720" cy="60" r="220" fill="url(#glow)"/>
+
+  <!-- waveform -->
+  <g stroke="url(#accent)" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <line x1="60"  y1="150" x2="60"  y2="120"/>
+    <line x1="78"  y1="160" x2="78"  y2="95"/>
+    <line x1="96"  y1="165" x2="96"  y2="70"/>
+    <line x1="114" y1="158" x2="114" y2="100"/>
+    <line x1="132" y1="168" x2="132" y2="60"/>
+    <line x1="150" y1="155" x2="150" y2="110"/>
+  </g>
+
+  <text x="190" y="110" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="62" font-weight="800" fill="url(#accent)">🎧 DJ Doctor</text>
+  <text x="192" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#9aa0ad">USB Audio Conflict Diagnostics for Windows</text>
+  <text x="192" y="182" font-family="Consolas, monospace" font-size="16" fill="#52ffb8">Diagnosing your setup so you can focus on the mix.</text>
+</svg>
